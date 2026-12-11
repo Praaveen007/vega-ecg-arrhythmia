@@ -42,6 +42,9 @@ earlier technical report in `docs/` (98.45% on 6,000 held-out beats, 97.15%
 duplicated beats appeared in both training and test sets; the leakage-free
 figures above replace them.
 
+The full leakage-free evaluation (similarity check, 10-fold CV, unseen-patient tests, baselines,
+noise robustness, Q8.8 check) is in [`model/evaluation/`](model/evaluation).
+
 An experiment adding four RR-interval features is in
 [`model/experiments/rr_features/`](model/experiments/rr_features): 97.25%
 10-fold, but lower on unseen patients, so it is not in the deployed model.
@@ -70,6 +73,8 @@ model/
                     model_forward.c, with per-element assertions.
   test_vectors.h    Real, quantized MIT-BIH test beats + true labels, used
                     for on-target verification (Stage 02/05).
+  evaluation/       Leakage-free evaluation notebooks (similarity check, main
+                    result, ablation, baselines) with results summary.
   experiments/rr_features/  RR-interval feature experiment (Kaggle notebook
                     with outputs and results summary).
 docs/

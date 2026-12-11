@@ -13,7 +13,7 @@ so the first dense layer grows from 16 to 20 inputs.
 | Protocol | Deployed network (no RR) | With RR features |
 |---|---|---|
 | 10-fold stratified CV, accuracy | 95.64 % | **97.25 % ± 0.37** |
-| 10-fold stratified CV, macro-F1 | 82.52 % | **86.94 % ± 2.34** |
+| 10-fold stratified CV, macro-F1 | 82.53 % | **86.94 % ± 2.34** |
 | Inter-patient DS1 → DS2, accuracy | 90.40 % | 84.57 % |
 | Leave-patients-out (5 folds, pooled), accuracy | – | 86.10 % |
 | Parameters / MACs per beat | 3,977 / 555,008 | 4,041 / 555,072 |
