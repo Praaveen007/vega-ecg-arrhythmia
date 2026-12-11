@@ -1,9 +1,9 @@
-# VEGA-ECG: On-Device Arrhythmia Classification on the C-DAC VEGA ARIES v3.0 (THEJAS32 RISC-V)
+# VEGA-ECG: On-Device Arrhythmia Classification on the C-DAC VEGA ARIES v2.0 (THEJAS32 RISC-V)
 
 > 🏆 **1st Prize — Embrix'26 Vegathon, Track 2 (TinyML)** · Team ByteForge
 
 Real-time ECG arrhythmia classification running entirely on-device on the
-indigenous C-DAC **VEGA ARIES v3.0** board (**THEJAS32** SoC, VEGA ET1031
+indigenous C-DAC **VEGA ARIES v2.0** board (**THEJAS32** SoC, VEGA ET1031
 32-bit RV32IM RISC-V core, 100 MHz, no FPU, no NN accelerator) — part of a
 multimodal Edge-AI health monitor (ECG + heart rate/SpO2 + motion + body
 temperature), built for the **Embrix'26 Vegathon** (BIT Sathy + C-DAC).
@@ -17,7 +17,7 @@ RV32IMAC, Cortex-M and x86-64 alike.
 ## Status — completed
 
 The final build classifies **live ECG** acquired from an AD8232 front-end with
-electrode patches, directly on the ARIES v3.0 board, alongside MAX30102
+electrode patches, directly on the ARIES v2.0 board, alongside MAX30102
 (HR/SpO2), MPU6050 (motion / fall) and MLX90614 (temperature) on a 20x4 I2C
 LCD — all from one combined sketch
 (`firmware/arduino_vega/ecg_vega_aries_combined.ino`).
@@ -61,7 +61,7 @@ firmware/
                     cross-verify the fixed-point C kernel against a NumPy
                     reference before anything touches hardware
                     (`make verify`, `make rpeak`, `make real`).
-  arduino_vega/     The on-board sketch actually flashed to the VEGA ARIES v3.0
+  arduino_vega/     The on-board sketch actually flashed to the VEGA ARIES v2.0
                     (Arduino-framework build: model_forward + rpeak + weights
                     + LCD driver, combined).
 model/
@@ -124,7 +124,7 @@ make real        # validates against real, labelled MIT-BIH beats
 
 ## Hardware
 
-- **Board:** C-DAC VEGA ARIES v3.0 (THEJAS32 SoC, VEGA ET1031 RV32IM RISC-V
+- **Board:** C-DAC VEGA ARIES v2.0 (THEJAS32 SoC, VEGA ET1031 RV32IM RISC-V
   core, 100 MHz, 256 KB SRAM, 2 MB flash, no FPU, no accelerator)
 - **Sensors:** AD8232 ECG front-end (live electrodes), MAX30102 (HR/SpO2),
   MPU6050 (motion / fall), MLX90614 (temperature), 20x4 I2C LCD, UART
@@ -135,7 +135,7 @@ make real        # validates against real, labelled MIT-BIH beats
 MIT-BIH Arrhythmia Database (PhysioNet); AAMI EC57/EC38; de Chazal et al.
 2004 (inter-patient heartbeat classification); Pan & Tompkins 1985 (QRS
 detection); Hu, Shen & Sun 2018 (Squeeze-and-Excitation Networks); C-DAC
-VEGA ARIES v3.0 / THEJAS32 SoC documentation. Full reference list in
+VEGA ARIES v2.0 / THEJAS32 SoC documentation. Full reference list in
 `docs/ECG_on_VEGA_paper.pdf`.
 
 ## Team ByteForge
