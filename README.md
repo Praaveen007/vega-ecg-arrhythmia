@@ -33,10 +33,18 @@ Bring-up followed a gated hardware protocol:
 | 05 | Full pipeline on real hardware | ✅ Passed — 42 real MIT-BIH beats classified on-device, R-R interval / QRS width reported, 719,175 µs vs. an 800,000 µs budget |
 | Final | Live AD8232 ECG + vitals sensors + LCD on the board | ✅ Demonstrated at the Vegathon |
 
-Model performance (intra-patient, 5-class AAMI: N/S/V/F/Q, 6,000 held-out
-beats): **98.45% accuracy** (Cohen's κ / MCC = 0.981); 10-fold stratified
-cross-validation: **97.15% ± 0.72%**. See `docs/` for the full technical
-report and confusion matrix.
+Model performance (5-class AAMI: N/S/V/F/Q, leakage-free evaluation: the
+beats are split first and only the training portion is balanced):
+**95.64% ± 0.84%** 10-fold stratified cross-validation accuracy, and
+**90.40%** on unseen patients (inter-patient DS1 → DS2). The figures in the
+earlier technical report in `docs/` (98.45% on 6,000 held-out beats, 97.15%
+10-fold) came from a split that balanced the classes before splitting, so
+duplicated beats appeared in both training and test sets; the leakage-free
+figures above replace them.
+
+An experiment adding four RR-interval features is in
+[`model/experiments/rr_features/`](model/experiments/rr_features): 97.25%
+10-fold, but lower on unseen patients, so it is not in the deployed model.
 
 A hard preprocessing problem specific to embedded deployment was solved
 along the way: training uses zero-phase (`filtfilt`) offline filtering,
@@ -62,6 +70,8 @@ model/
                     model_forward.c, with per-element assertions.
   test_vectors.h    Real, quantized MIT-BIH test beats + true labels, used
                     for on-target verification (Stage 02/05).
+  experiments/rr_features/  RR-interval feature experiment (Kaggle notebook
+                    with outputs and results summary).
 docs/
   ECG_on_VEGA_technical_report.pdf   Full write-up: architecture, metrics,
                     confusion matrix, hardware verification log, limitations.
