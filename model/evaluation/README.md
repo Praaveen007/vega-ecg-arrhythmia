@@ -8,7 +8,7 @@ evaluation. They run on Kaggle or Colab (T4 GPU) and download MIT-BIH from Physi
 |---|---|---|
 | `01_similarity_check.ipynb` | measures how close each test beat is to its nearest training beat under the old and new protocols | yes |
 | `02_main_leakage_free.ipynb` | main result: 10-fold CV, inter-patient and leave-patients-out tests, Q8.8 deployment check, noise robustness, automatic R-peak detector, paper numbers | yes |
-| `03_ablation.ipynb` | the five ablation variants on the same folds (teammate B's share) | no |
+| `03_ablation.ipynb` | the five ablation variants on the same folds (teammate B's share; v3 settings) | no (results below are from the run's exported results) |
 | `04_baselines.ipynb` | four baseline networks on the same folds (teammate C's share) | yes |
 
 ## What went wrong and how it was fixed
@@ -47,6 +47,23 @@ in training.
 
 The accuracy on unseen patients is carried mostly by N and V; S and F beats of new patients are
 rarely recognised. This is the model's main limitation and the main target of future work.
+
+**Ablation on the same 10 folds** (mean ± SD; p-values: paired t-test / Wilcoxon against the full model):
+
+| Variant | Parameters | Accuracy | Macro-F1 | Δ macro-F1 (pp) | p (t / W) |
+|---|---|---|---|---|---|
+| Full network | 3,977 | 95.64 ± 0.84 | 82.53 ± 2.59 | – | – |
+| No SE attention | 3,749 | 95.27 ± 0.64 | 80.23 ± 3.26 | −2.29 | 0.074 / 0.064 |
+| No dilation (k = 7, d = 1) | 3,977 | 94.42 ± 1.76 | 78.15 ± 4.01 | −4.38 | 0.010 / 0.014 |
+| No residual connections | 3,833 | 94.78 ± 1.48 | 76.32 ± 7.50 | −6.20 | 0.044 / 0.020 |
+| Concatenation + 1 × 1 fusion | 4,177 | 95.39 ± 0.70 | 80.56 ± 3.59 | −1.96 | 0.099 / 0.131 |
+| Single scale (k = 5) | 3,665 | 93.50 ± 4.27 | 72.16 ± 17.87 | −10.37 | 0.133 / 0.002 |
+
+Removing any component lowers macro-F1. The drop is significant for dilation, residual connections
+and the multi-scale branches; SE attention gives a consistent 2.29 pp gain that is not significant
+at the 5 % level. Balancing with exact duplicates instead of perturbed copies gave only
+89.20 ± 3.80 % accuracy and 71.57 ± 4.29 % macro-F1, because each fusion beat was copied about
+12 times and the model overfitted to the copies.
 
 **Baselines on the same 10 folds** (from the fold logs in `04_baselines.ipynb`) and on DS1 → DS2:
 
