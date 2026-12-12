@@ -93,6 +93,9 @@ docs/
 images/
   fig1_pipeline.png   End-to-end pipeline: MIT-BIH → training → Q8.8
                     quantization → C kernel → VEGA ARIES → UART output.
+  fig_frontend_architecture.png  Tri-branch Conv1D + SE front end with the
+                    Q8.8 fixed-point adder.
+  fig_aami_beat_classes.png      Example beats of the five AAMI classes.
   fig2_beats.png      Real MIT-BIH beats (Normal vs. ventricular-ectopic)
                     as seen by the network, dequantized from Q8.8.
   fig_confmat.png     Confusion matrix, intra-patient 5-class AAMI split.
@@ -100,6 +103,13 @@ images/
 ```
 
 ## Model architecture (as implemented)
+
+![Tri-branch front end](images/fig_frontend_architecture.png)
+
+*Front end of the network: three parallel Conv1D branches (k = 3, k = 5, k = 7 with dilation 2), each followed by
+BatchNorm, ReLU and its own SE block. Each branch's 8 channels are scaled by their SE weights, and the three scaled maps
+are added in Q8.8, not concatenated. The result goes to the residual blocks.*
+
 
 ```
 input 256x1 (Q8.8, beat normalized to [-1,1], centred on R-peak)
@@ -115,6 +125,13 @@ GlobalAveragePooling1D        → 16
 Dense(16) + ReLU
 Dense(5)                      → argmax (AAMI classes N/S/V/F/Q)
 ```
+
+## The five AAMI beat classes
+
+![Example beats of the five AAMI classes](images/fig_aami_beat_classes.png)
+
+*Example beats from MIT-BIH, one per class: Normal (N), supraventricular ectopic (S), ventricular ectopic (V),
+fusion (F) and unknown/paced (Q). Each beat is cut around the R-peak and normalized to [-1, 1] before it goes into the network.*
 
 ## Fixed-point notes
 
