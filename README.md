@@ -84,6 +84,8 @@ model/
                     parameters, Q8.8 weights.h / test-vector export, first
                     (leaky) evaluation. Kept for the build history.
 docs/
+  field_visits/     Photos from the team's hospital and clinical-lab visits
+                    (Jan and Mar 2026).
   ECG_on_VEGA_technical_report.pdf   Full write-up: architecture, metrics,
                     confusion matrix, hardware verification log, limitations.
   ECG_on_VEGA_paper.pdf              IEEE-style paper draft (VEGA-specific).
