@@ -49,6 +49,9 @@ An experiment adding four RR-interval features is in
 [`model/experiments/rr_features/`](model/experiments/rr_features): 97.25%
 10-fold, but lower on unseen patients, so it is not in the deployed model.
 
+The original development notebook (model design, size reduction and Q8.8 export) is in
+[`model/development/`](model/development). Its accuracy figures use the earlier protocol.
+
 A hard preprocessing problem specific to embedded deployment was solved
 along the way: training uses zero-phase (`filtfilt`) offline filtering,
 but the device must extract beats causally, in real time. Naively doing so
@@ -77,6 +80,9 @@ model/
                     result, ablation, baselines) with results summary.
   experiments/rr_features/  RR-interval feature experiment (Kaggle notebook
                     with outputs and results summary).
+  development/      Original Colab notebook: model design, shrinking to 3,977
+                    parameters, Q8.8 weights.h / test-vector export, first
+                    (leaky) evaluation. Kept for the build history.
 docs/
   ECG_on_VEGA_technical_report.pdf   Full write-up: architecture, metrics,
                     confusion matrix, hardware verification log, limitations.
